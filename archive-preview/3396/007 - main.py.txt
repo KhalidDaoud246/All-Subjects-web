@@ -1,0 +1,48 @@
+from tkinter import *
+from tkinter.filedialog import *
+from tkinter.messagebox import *
+
+def openfile(event):
+    txt_file = askopenfilename(filetypes=(('Text Files','*.txt'),))
+    if txt_file != '':
+        ask = askyesno('open file','Are you sure?')
+        if ask:
+            txt_file = open(txt_file, 'r')
+            s = txt_file.read()
+            txt.insert(END,s)
+        txt_file.close()
+
+def Undo():
+    txt.edit_undo()
+
+def Redo():
+    txt.edit_redo()
+
+def Exit():
+    root.destroy()
+
+root = Tk()
+root.title('Open Text File App')
+root.geometry('500x500')
+
+txt = Text(undo = True)
+root.bind('<Control-o>',openfile)
+txt.pack()
+
+menu1 = Menu(root)
+root.configure(menu=menu1)
+
+menu2 = Menu(menu1)
+menu1.add_cascade(label='File',menu=menu2)
+
+menu2.add_command(label='Undo',command=Undo)
+menu2.add_command(label='Redo',command=Redo)
+menu2.add_command(label='Exit',command=Exit)
+mainloop()
+
+#==========================================#
+# Q2:
+for i in range(5):
+    for j in range(i+1):
+        print('*',end=' ')
+    print()

@@ -1,0 +1,17 @@
+from tkinter import *
+from tkinter.ttk import *
+
+def callback(event):
+    root.configure(bg=cb.get())
+root = Tk()
+root.title('ComboBox App')
+root.geometry('300x300')
+
+cb = Combobox(root,values=['Red','Green','Blue'])
+cb.bind('<<ComboboxSelected>>',callback)
+cb.pack()
+mainloop()
+
+# ============================================= #
+# Q2:
+print(list(map(lambda x: x**2,filter(lambda x: x%2 != 0,range(1,11)))))

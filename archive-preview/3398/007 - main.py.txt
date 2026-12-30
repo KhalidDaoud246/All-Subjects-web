@@ -1,0 +1,47 @@
+from tkinter import *
+from tkinter.filedialog import *
+from tkinter.messagebox import *
+
+def savefile(event):
+    txt_file = asksaveasfilename(filetypes=(('Text Files','*.txt'),))
+    if txt_file != '':
+        ask = askyesno('save file','Are you sure?')
+        if ask:
+            txt_file = open(txt_file, 'w')
+            txt_file.write(txt.get(1.0,END))
+        txt_file.close()
+
+def Undo():
+    txt.edit_undo()
+
+def Redo():
+    txt.edit_redo()
+
+def Exit():
+    root.destroy()
+
+root = Tk()
+root.title('Save Text File App')
+root.geometry('500x500')
+
+txt = Text(undo = True)
+root.bind('<Control-s>',savefile)
+txt.pack()
+
+menu1 = Menu(root)
+root.configure(menu=menu1)
+
+menu2 = Menu(menu1)
+menu1.add_cascade(label='File',menu=menu2)
+
+menu2.add_command(label='Undo',command=Undo)
+menu2.add_command(label='Redo',command=Redo)
+menu2.add_command(label='Exit',command=Exit)
+mainloop()
+
+#==========================================#
+# Q2:
+for i in range(5):
+    for j in range(5-i):
+        print('*',end=' ')
+    print()

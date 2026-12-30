@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ورقة | مكتبة امتحانات سابقة</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('waraqa-theme') || 'light';
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="app">
+    <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#/subjects">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>ورقة</strong>
+            <small>مكتبة الامتحانات السابقة</small>
+          </span>
+        </a>
+        <button class="mobile-close" id="closeNav" aria-label="إغلاق قائمة المواد">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="side-label">مساحتك</div>
+      <nav class="main-nav">
+        <button data-view="subjects" class="active">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>أقسام المواد</span>
+          <b id="allCount"></b>
+        </button>
+        <button data-view="favorites">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>المحفوظات</span>
+          <b id="favCount"></b>
+        </button>
+        <button data-view="done">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>تمت مراجعتها</span>
+          <b id="doneCount"></b>
+        </button>
+        <button data-view="recent">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>آخر ما فتحت</span>
+        </button>
+        <button data-view="review">
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>بيانات غير مكتملة</span>
+          <b id="reviewCount"></b>
+        </button>
+      </nav>
+
+      <div class="side-label subjects-label">
+        <span>المواد الدراسية</span>
+        <span id="subjectCount" class="side-count-pill"></span>
+      </div>
+      <div class="side-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="subjectSearch" class="subject-search" placeholder="ابحث عن مادة…" aria-label="البحث في المواد">
+      </div>
+      <nav id="subjects" class="subjects"></nav>
+
+      <div class="side-footer"><button id="progressButton" class="progress-settings">↥ حفظ واسترجاع تقدّمك</button>
+        <div class="offline-pill"><span class="online-dot"></span> معاك لحد آخر مراجعة</div>
+        <small>ابحث · عاين · راجع</small>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb">
+          <button id="menuButton" aria-label="فتح قائمة المواد">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <a href="#/subjects" class="crumb-home">المكتبة</a>
+          <span class="crumb-separator">/</span>
+          <strong id="breadcrumb">أقسام المواد</strong>
+        </div>
+
+        <button id="globalSearchBtn" class="cmd-trigger" title="بحث شامل في كل المواد والملفات (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-label">ابحث في كل المواد والامتحانات…</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <div class="top-actions">
+          <button id="themeButton" class="icon-button" title="تغيير المظهر" aria-label="تغيير المظهر">☾</button>
+          <button id="syncButton" class="sync-button" hidden>
+            <svg class="sync-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>تحديث المكتبة</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Warm Editorial Hero -->
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="hero-dedication">
+            <span><span class="pulse-dot"></span> مقدّم من دفعة 54 إحصاء وحاسب</span>
+            <span class="dedication-en" dir="ltr">Presented by Class 54 · Statistics &amp; Computer Science</span>
+          </div>
+          <div class="hero-kicker">امتحانات سابقة، لبداية أوضح.</div><h1>امتحانك الجاي،<br><em>ابدأ من هنا.</em></h1>
+          <p>اختَر مادتك، وراجع أحدث امتحاناتها.<br>شوف الورقة، احفظ المهم، وكمّل من آخر مكان وقفت فيه.</p>
+          <div class="hero-actions">
+            <a href="#directorySection" class="hero-cta" id="heroBrowseBtn">استعرض المواد ←</a>
+            <button type="button" class="hero-secondary" id="heroSearchBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              بحث شامل (Ctrl+K)
+            </button>
+          </div>
+          <div id="heroResume" class="hero-resume" hidden></div>
+        </div>
+
+        <form id="quickStart" class="quick-start">
+          <span class="quick-start-kicker">من هنا للمذاكرة</span>
+          <h2>هتراجع إيه النهارده؟</h2>
+          <label for="quickSubject">المادة</label>
+          <select id="quickSubject" required aria-label="مادة المراجعة"><option value="">اختَر المادة اللي هتذاكرها</option></select>
+          <label for="quickKind">نوع الامتحان</label>
+          <select id="quickKind" aria-label="امتحان المراجعة"><option value="">كل الامتحانات</option><option>فاينل</option><option>ميد ترم</option><option>عملي</option><option>شفوي</option></select>
+          <button type="submit">افتح امتحانات المادة <span aria-hidden="true">←</span></button>
+          <small>الأحدث أولًا. والمعاينة في نفس الصفحة.</small>
+        </form>
+      </section>
+
+      <section class="stats quick-actions" aria-label="اختصارات المذاكرة">
+        <button type="button" class="quick-card" id="qaSearch">
+          <span class="stat-symbol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <div><b>بحث فوري عن امتحان</b><small>ابحث باسم المادة أو السنة (Ctrl+K)</small></div>
+        </button>
+        <button type="button" class="quick-card" id="qaRecent">
+          <span class="stat-symbol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <div><b>آخر ما فتحت</b><small id="qaRecentSub">ارجع للملفات اللي فتحتها مؤخراً</small></div>
+        </button>
+        <button type="button" class="quick-card" id="qaFavs">
+          <span class="stat-symbol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </span>
+          <div><b>المحفوظات للمذاكرة</b><small id="qaFavSub">احفظ الامتحانات المهمة هنا</small></div>
+        </button>
+        <button type="button" class="quick-card" id="qaDone">
+          <span class="stat-symbol">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </span>
+          <div><b>ما تمت مراجعته</b><small id="qaDoneSub">علّم على الامتحانات اللي خلصتها</small></div>
+        </button>
+      </section>
+
+      <!-- Subject Directory -->
+      <section id="subjectDirectory" class="subject-directory">
+        <div id="directorySection" class="section-heading">
+          <div>
+            <div class="eyebrow subtle">تصفّح حسب المادة</div>
+            <h2>أقسام المواد الدراسية</h2>
+            <p class="directory-intro">افتح أي مادة لعرض امتحاناتها وحلولها وصورها فقط، من الأحدث للأقدم.</p>
+          </div>
+          <span id="directoryCount" class="result-summary"></span>
+        </div>
+
+        <div class="directory-controls">
+          <label class="search-box directory-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="directorySearch" type="search" placeholder="ابحث عن اسم المادة… مثل هندسة برمجيات" aria-label="البحث عن قسم مادة">
+            <kbd>/</kbd>
+          </label>
+          <div class="dir-filter-pills" role="group" aria-label="تصفية المواد">
+            <button type="button" class="dir-pill active" data-dir-filter="all">الكل</button>
+            <button type="button" class="dir-pill" data-dir-filter="started">بدأت مراجعتها</button>
+          </div>
+          <select id="directorySort" class="directory-sort" aria-label="ترتيب المواد">
+            <option value="alpha">الترتيب: أبجدي</option>
+            <option value="recent">الأحدث امتحانات أولًا</option>
+          </select>
+        </div>
+
+        <div id="subjectCards" class="subject-cards"></div>
+        <p id="noSubjects" class="empty" hidden>لم نجد مادة تطابق بحثك.</p>
+      </section>
+
+      <!-- Subject / Library View -->
+      <section class="library" hidden>
+        <button id="backToSubjects" class="back-to-subjects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          الرجوع إلى أقسام المواد
+        </button>
+
+        <div id="subjectSummary" class="subject-summary" hidden></div>
+        <div id="yearJumpBar" class="year-jump-bar" hidden></div>
+        <p class="preview-guide">أعلى أول صفحة ظاهر على كارت الـPDF؛ اضغط على الورقة لمعاينتها كاملة.</p>
+
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow subtle">أرشيفك الدراسي</div>
+            <h2 id="sectionTitle">تصفّح المكتبة</h2>
+          </div>
+          <div class="heading-tools">
+            <span class="result-summary" id="resultSummary"></span>
+            <div class="view-switch" role="group" aria-label="طريقة العرض">
+              <button id="viewGridBtn" class="active" title="عرض البطاقات" aria-label="عرض البطاقات">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+              <button id="viewListBtn" title="عرض القائمة" aria-label="عرض القائمة">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="search" type="search" placeholder="ابحث عن سنة، امتحان أو نموذج…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <select id="sort" aria-label="ترتيب الملفات">
+            <option value="newest" selected>السنة: الأحدث أولًا</option>
+            <option value="oldest">السنة: الأقدم أولًا</option>
+            <option value="name">اسم الملف</option>
+            <option value="added">آخر إضافة</option>
+          </select>
+        </div>
+
+        <div class="filters">
+          <div class="type-tabs" role="group" aria-label="نوع الملف">
+            <button data-type="all" class="active">الكل</button>
+            <button data-type="pdf">PDF <span id="pdfCount"></span></button>
+            <button data-type="image">الصور <span id="imageCount"></span></button>
+            <button data-type="archive">الأرشيفات <span id="archiveCount"></span></button>
+          </div>
+          <div class="select-filters">
+            <select id="year" aria-label="سنة الامتحان"><option value="">كل السنوات</option></select>
+            <select id="kind" aria-label="نوع الامتحان">
+              <option value="">كل الامتحانات</option>
+              <option>فاينل</option>
+              <option>ميد ترم</option>
+              <option>شفوي</option>
+              <option>عملي</option>
+              <option>مستند</option>
+            </select>
+            <button id="reset" title="مسح الفلاتر">مسح الفلاتر</button>
+          </div>
+        </div>
+
+        <div id="activeFilter" class="active-filter" hidden></div>
+        <div id="fileGrid" class="file-grid"></div>
+
+        <div id="empty" class="empty" hidden>
+          <span class="empty-ico">⌕</span>
+          <h3>لم نجد ملفات بهذه المواصفات</h3>
+          <p>جرّب كلمة أخرى أو امسح الفلاتر.</p>
+          <button id="emptyReset">مسح فلاتر البحث</button>
+        </div>
+
+        <div class="pagination">
+          <button id="prevPage">→ السابق</button>
+          <span id="pageInfo"></span>
+          <button id="nextPage">التالي ←</button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>ورقة <i>—</i> رتّب معرفتك، وابدأ.</span>
+        <small>أرشيف الامتحانات السابقة</small>
+      </footer>
+    </main>
+  </div>
+
+  <!-- File Preview Dialog -->
+  <dialog id="viewer">
+    <div class="viewer-header">
+      <div class="viewer-title-wrap">
+        <small id="viewerSubject"></small>
+        <h2 id="viewerTitle"></h2>
+      </div>
+      <div class="viewer-header-actions">
+        <button id="viewerDoneBtn" class="viewer-pill-btn" title="تحديد كمُراجَع (D)">✓ مراجعة</button>
+        <button id="viewerFavBtn" class="viewer-pill-btn" title="حفظ في المفضلة (F)">♡ حفظ</button>
+        <button id="viewerExpandBtn" class="icon-button" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
+        <button id="closeViewer" class="icon-button" aria-label="إغلاق المعاينة">×</button>
+      </div>
+    </div>
+    <div class="viewer-tools">
+      <div>
+        <button id="previousFile" title="الملف السابق (→)">→ السابق</button>
+        <button id="nextFile" title="الملف التالي (←)">التالي ←</button>
+        <span id="viewerMeta"></span>
+      </div>
+      <div>
+        <button id="zoomOut" title="تصغير الصورة (−)">−</button>
+        <button id="zoomReset" title="ملاءمة الشاشة (0)">ملاءمة</button>
+        <button id="zoomIn" title="تكبير الصورة (+)">+</button>
+        <button id="rotateImg" title="تدوير الصورة 90° (R)">↻ تدوير</button>
+        <a id="download" download class="download-button">تنزيل الملف ↧</a>
+      </div>
+    </div>
+    <div id="preview"></div>
+    <details class="file-details">
+      <summary>الوصف الأصلي وبيانات المصدر</summary>
+      <div id="detailsContent"></div>
+    </details>
+  </dialog>
+
+  <!-- Global Search Command Palette -->
+  <dialog id="cmdDialog" class="cmd-dialog" aria-label="بحث شامل">
+    <div class="cmd-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="cmdInput" type="search" placeholder="ابحث عن مادة أو امتحان أو سنة في كل المكتبة…" autocomplete="off">
+      <button id="closeCmd" class="icon-button" aria-label="إغلاق البحث">×</button>
+    </div>
+    <div id="cmdResults" class="cmd-results"></div>
+    <div class="cmd-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> للتنقل</span>
+      <span><kbd>Enter</kbd> للفتح</span>
+      <span><kbd>Esc</kbd> للإغلاق</span>
+    </div>
+  </dialog>
+
+  <!-- Sync / Info Dialog -->
+  <dialog id="infoDialog">
+    <button class="icon-button" id="closeInfo" aria-label="إغلاق">×</button>
+    <div class="eyebrow">تحديث المكتبة</div>
+    <h2>كل جديد، في مكانه.</h2>
+    <p id="infoText"></p>
+    <p class="setup-note">لربط تليجرام لأول مرة: شغّل <code>SETUP_TELEGRAM.cmd</code> من فولدر المشروع. أو شغّل <code>IMPORT_EXPORT.cmd</code> لاختيار تصدير جديد.</p>
+  </dialog>
+
+  <dialog id="progressDialog" aria-labelledby="progressTitle" class="progress-dialog">
+    <div class="progress-heading"><span class="eyebrow">مساحتك، معاك في أي مكان</span><button id="closeProgress" class="icon-button" aria-label="إغلاق إعدادات التقدم">×</button></div>
+    <h2 id="progressTitle">احتفظ بإنجازك.</h2><p>نزّل نسخة من محفوظاتك والملفات اللي راجعتها. تقدر ترجعها هنا أو تنقلها لمتصفح وجهاز تاني.</p>
+    <button id="exportProgress" class="progress-action primary"><span>↧ تنزيل نسخة احتياطية</span><small>تقدم المذاكرة والمحفوظات فقط</small></button>
+    <button id="importProgress" class="progress-action"><span>↥ استرجاع ودمج نسخة</span><small>يضيف تقدم النسخة إلى تقدمك الحالي</small></button>
+    <input id="progressFile" type="file" accept="application/json,.json" hidden>
+    <p id="progressStatus" role="status" class="progress-status"></p><small class="progress-note">الملف لا يحتوي على حساب تليجرام أو مستندات المكتبة.</small>
+  </dialog>
+  <div id="toast" role="status"></div>
+<script src="data/catalog.js"></script>
+  <script src="modules/catalog.js" defer></script>
+  <script src="modules/progress.js" defer></script>
+  <script src="modules/thumbnails.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

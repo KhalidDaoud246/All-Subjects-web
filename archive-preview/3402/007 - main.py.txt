@@ -1,0 +1,28 @@
+from tkinter import *
+
+
+def callback():
+    color=['Red','Green','Blue']
+    root.configure(bg=color[radioVal.get()-1])
+
+
+root = Tk()
+root.title('RadioButton App')
+root.geometry('200x200')
+
+
+radioVal = IntVar()
+Radiobutton(text = 'RED', value = 1, variable=radioVal, command=callback).pack()
+Radiobutton(text = 'GREEN', value = 2, variable=radioVal, command=callback).pack()
+Radiobutton(text = 'BLUE', value = 3, variable=radioVal, command=callback).pack()
+
+mainloop()
+
+# ============================================= #
+# Q2:
+def C(n,k):
+    if k == 0 or n == k:
+        return 1
+    return C(n-1,k)+C(n-1,k-1)
+n,k= map(int,input('Enter non-negative integers n and k such that n≥k≥0: ').split())
+print(C(n,k))
