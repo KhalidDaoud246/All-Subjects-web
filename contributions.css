@@ -1,0 +1,206 @@
+/* Student Contributions Banner & Dialog — Aligned with Waraqa v3 Tokens */
+
+.contribute-banner {
+  margin: 0 32px 26px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid rgba(11, 110, 99, 0.22);
+  border-radius: 16px;
+  background: linear-gradient(110deg, var(--accent-soft), var(--gold-soft));
+}
+.contribute-copy { min-width: 0; }
+.contribute-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--surface);
+  border: 1px solid rgba(180, 123, 43, 0.28);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.contribute-banner h2 { margin: 0 0 4px; font-size: 19px; font-weight: 700; }
+.contribute-banner p { margin: 0; color: var(--ink-soft); font-size: 13px; }
+
+.contribute-button {
+  padding: 11px 20px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(11, 110, 99, 0.2);
+  transition: transform 0.16s, background 0.16s;
+}
+.contribute-button:hover:not(:disabled) {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+html[data-theme="dark"] .contribute-button { color: #05221e; }
+
+.contribute-side {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(11, 110, 99, 0.24);
+  color: var(--accent);
+  font-size: 12.2px;
+  font-weight: 700;
+  text-align: right;
+  transition: background 0.15s, color 0.15s;
+}
+.contribute-side:hover { background: var(--accent); color: #ffffff; }
+html[data-theme="dark"] .contribute-side:hover { color: #05221e; }
+
+.submission-dialog {
+  width: min(580px, calc(100vw - 24px));
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+.submission-dialog::backdrop {
+  background: rgba(5, 14, 20, 0.72);
+  backdrop-filter: blur(6px);
+}
+.submission-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.submission-dialog h2 { font-size: 24px; margin: 12px 0 6px; }
+.submission-intro { font-size: 13px; color: var(--ink-soft); margin: 0 0 18px; }
+.submission-dialog fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.submission-dialog label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 13px 0;
+}
+.submission-dialog input:not([type="checkbox"]),
+.submission-dialog select,
+.submission-dialog textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+  font: inherit;
+}
+.submission-dialog input:focus,
+.submission-dialog select:focus,
+.submission-dialog textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+#submissionDropZone {
+  padding: 14px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 13px;
+  background: var(--surface-tint);
+  transition: border-color 0.16s, background 0.16s;
+}
+#submissionDropZone.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.drop-hint {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.submission-dialog input[type="file"] { font-size: 12px; cursor: pointer; padding: 8px; }
+.submission-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.submission-check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.65;
+  margin-top: 6px;
+}
+.submission-check input { margin-top: 4px; flex-shrink: 0; accent-color: var(--accent); }
+.submission-dialog textarea { resize: vertical; min-height: 76px; }
+.submission-dialog small { font-size: 11px; font-weight: 400; color: var(--muted); }
+
+.submission-files {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.submission-files li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--surface2);
+  font-size: 12px;
+  color: var(--ink);
+}
+.submission-files li span { overflow-wrap: anywhere; font-weight: 600; }
+.submission-files li small { white-space: nowrap; direction: ltr; }
+
+.submission-dialog progress { width: 100%; height: 7px; accent-color: var(--accent); border-radius: 99px; }
+.submission-status { color: var(--ink-soft); font-size: 12.5px; line-height: 1.7; min-height: 22px; }
+#submissionSend { width: 100%; margin-top: 14px; }
+
+.submission-success { text-align: center; padding: 24px 0; }
+.submission-success .success-mark {
+  display: inline-grid;
+  place-items: center;
+  background: var(--done-soft);
+  color: var(--done);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 30px;
+}
+.submission-success p { font-size: 13px; color: var(--ink-soft); }
+.submission-success code {
+  display: block;
+  font-size: 12px;
+  direction: ltr;
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--surface2);
+  margin: 10px 0 20px;
+}
+.submission-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.submission-challenge { margin-top: 14px; max-width: 100%; }
+
+@media (max-width: 1120px) {
+  .contribute-banner { margin-inline: 20px; }
+}
+@media (max-width: 720px) {
+  .contribute-banner {
+    margin-inline: 14px;
+    padding: 18px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contribute-banner h2 { font-size: 17.5px; }
+  .submission-dialog { padding: 18px; }
+  .submission-row { grid-template-columns: 1fr; gap: 8px; }
+}

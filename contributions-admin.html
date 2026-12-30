@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>مراجعة مساهمات الطلبة | ورقة</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="contributions.css">
+  <link rel="stylesheet" href="contributions-admin.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('waraqa-theme')||'light'}catch{}</script>
+</head>
+<body>
+  <main class="review-page">
+    <header class="review-heading">
+      <div>
+        <a href="/" class="review-back">← ورقة · الرجوع للموقع</a>
+        <h1>مراجعة مساهمات الطلبة</h1>
+        <p>راجع المرفقات والبيانات، عدّل المادة أو السنة عند الحاجة، ثم اعتمد الامتحان ليظهر في قسم المادة.</p>
+      </div>
+      <div class="review-head-actions">
+        <button id="reviewTheme" class="icon-button" title="تغيير المظهر" aria-label="تغيير المظهر"></button>
+        <button id="reviewLogout" class="progress-settings" hidden>خروج</button>
+      </div>
+    </header>
+
+    <p id="reviewStatus" role="status" aria-live="polite"></p>
+
+    <form id="reviewLogin" class="review-login">
+      <div class="eyebrow">لوحة المراجعة</div>
+      <h2>دخول فريق المراجعة</h2>
+      <label>مفتاح الإدارة
+        <input id="reviewKey" type="password" autocomplete="off" required placeholder="أدخل مفتاح الإدارة الخاص بالموقع">
+      </label>
+      <button class="contribute-button">فتح قائمة المراجعة ←</button>
+    </form>
+
+    <section id="reviewWorkspace" hidden>
+      <div class="review-toolbar">
+        <select id="reviewFilter" aria-label="حالة المساهمات">
+          <option value="pending">بانتظار المراجعة</option>
+          <option value="approved">معتمدة ومنشورة</option>
+          <option value="rejected">مرفوضة</option>
+          <option value="all">كل المساهمات</option>
+        </select>
+        <button id="reviewRefresh" class="progress-settings">↻ تحديث القائمة</button>
+      </div>
+      <div id="reviewEntries"></div>
+      <button id="reviewMore" class="progress-settings" hidden>تحميل مساهمات إضافية</button>
+    </section>
+
+    <dialog id="reviewPreview">
+      <div class="review-preview-head">
+        <strong>معاينة المرفق</strong>
+        <button id="reviewPreviewClose" class="icon-button" aria-label="إغلاق المعاينة">×</button>
+      </div>
+      <div id="reviewPreviewBody"></div>
+    </dialog>
+  </main>
+
+  <script src="data/catalog.js"></script>
+  <script src="modules/theme.js" defer></script>
+  <script src="contributions-admin.js" defer></script>
+  <script defer>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.Waraqa?.Theme) Waraqa.Theme.init(document.getElementById('reviewTheme'));
+    });
+  </script>
+</body>
+</html>

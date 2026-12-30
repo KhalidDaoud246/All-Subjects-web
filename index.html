@@ -6,8 +6,12 @@
   <meta name="color-scheme" content="light dark">
   <title>ورقة | مكتبة امتحانات سابقة</title>
   <link rel="icon" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="contributions.css">
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem('waraqa-theme') || 'light';
@@ -62,7 +66,7 @@
         </button>
         <button data-view="review">
           <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span>بيانات غير مكتملة</span>
+          <span>امتحانات بدون سنة</span>
           <b id="reviewCount"></b>
         </button>
       </nav>
@@ -77,7 +81,9 @@
       </div>
       <nav id="subjects" class="subjects"></nav>
 
-      <div class="side-footer"><button id="progressButton" class="progress-settings">↥ حفظ واسترجاع تقدّمك</button>
+      <div class="side-footer">
+        <button class="contribute-side" data-contribute>＋ معاك امتحان جديد؟ ابعته لينا</button>
+        <button id="progressButton" class="progress-settings">↥ حفظ واسترجاع تقدّمك</button>
         <div class="offline-pill"><span class="online-dot"></span> معاك لحد آخر مراجعة</div>
         <small>ابحث · عاين · راجع</small>
       </div>
@@ -101,7 +107,7 @@
         </button>
 
         <div class="top-actions">
-          <button id="themeButton" class="icon-button" title="تغيير المظهر" aria-label="تغيير المظهر">☾</button>
+          <button id="themeButton" class="icon-button" title="تغيير المظهر" aria-label="تغيير المظهر"></button>
           <button id="syncButton" class="sync-button" hidden>
             <svg class="sync-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
             <span>تحديث المكتبة</span>
@@ -109,15 +115,17 @@
         </div>
       </header>
 
-      <!-- Warm Editorial Hero -->
+      <!-- Academic Editorial Hero -->
       <section class="hero">
         <div class="hero-copy">
           <div class="hero-dedication">
-            <span><span class="pulse-dot"></span> مقدّم من دفعة 54 إحصاء وحاسب</span>
+            <span class="dedication-ar"><span class="pulse-dot"></span> مقدّم من دفعة 54 إحصاء وحاسب</span>
+            <span class="dedication-sep" aria-hidden="true">·</span>
             <span class="dedication-en" dir="ltr">Presented by Class 54 · Statistics &amp; Computer Science</span>
           </div>
-          <div class="hero-kicker">امتحانات سابقة، لبداية أوضح.</div><h1>امتحانك الجاي،<br><em>ابدأ من هنا.</em></h1>
-          <p>اختَر مادتك، وراجع أحدث امتحاناتها.<br>شوف الورقة، احفظ المهم، وكمّل من آخر مكان وقفت فيه.</p>
+          <div class="hero-kicker">امتحانات سابقة، لبداية أوضح.</div>
+          <h1>امتحانك الجاي،<br><em>ابدأ من هنا.</em></h1>
+          <p>اختَر مادتك، وراجع أحدث امتحاناتها وحلولها في مكان واحد.<br>شوف الورقة كاملة، احفظ المهم، وكمّل من آخر صفحة وقفت عندها.</p>
           <div class="hero-actions">
             <a href="#directorySection" class="hero-cta" id="heroBrowseBtn">استعرض المواد ←</a>
             <button type="button" class="hero-secondary" id="heroSearchBtn">
@@ -128,43 +136,56 @@
           <div id="heroResume" class="hero-resume" hidden></div>
         </div>
 
-        <form id="quickStart" class="quick-start">
-          <span class="quick-start-kicker">من هنا للمذاكرة</span>
-          <h2>هتراجع إيه النهارده؟</h2>
-          <label for="quickSubject">المادة</label>
-          <select id="quickSubject" required aria-label="مادة المراجعة"><option value="">اختَر المادة اللي هتذاكرها</option></select>
-          <label for="quickKind">نوع الامتحان</label>
-          <select id="quickKind" aria-label="امتحان المراجعة"><option value="">كل الامتحانات</option><option>فاينل</option><option>ميد ترم</option><option>عملي</option><option>شفوي</option></select>
-          <button type="submit">افتح امتحانات المادة <span aria-hidden="true">←</span></button>
-          <small>الأحدث أولًا. والمعاينة في نفس الصفحة.</small>
-        </form>
+        <div class="hero-art" aria-hidden="true">
+          <div class="paper p-back"></div>
+          <div class="paper p-mid"></div>
+          <div class="paper p-front">
+            <div class="paper-top">أرشيف المعرفة <span>و</span></div>
+            <div class="paper-title">كل بداية<br>تحتاج ورقة.</div>
+            <div class="paper-lines"><i></i><i></i><i></i></div>
+            <div class="paper-bottom">EXAM ARCHIVE <b>ورقة</b></div>
+          </div>
+          <span class="art-badge"><span>✓</span> جاهزة للمذاكرة</span>
+          <div class="art-orbit"></div>
+        </div>
       </section>
 
+      <!-- Practical Study Shortcuts (No KPIs / No Library Counts) -->
       <section class="stats quick-actions" aria-label="اختصارات المذاكرة">
-        <button type="button" class="quick-card" id="qaSearch">
+        <button type="button" class="quick-card qc-search" id="qaSearch">
           <span class="stat-symbol">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <div><b>بحث فوري عن امتحان</b><small>ابحث باسم المادة أو السنة (Ctrl+K)</small></div>
+          <div><b>دَوّر على امتحانك</b><small>ابحث باسم المادة أو السنة</small></div>
         </button>
-        <button type="button" class="quick-card" id="qaRecent">
+        <button type="button" class="quick-card qc-recent" id="qaRecent">
           <span class="stat-symbol">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </span>
-          <div><b>آخر ما فتحت</b><small id="qaRecentSub">ارجع للملفات اللي فتحتها مؤخراً</small></div>
+          <div><b id="qaRecentTitle">ابدأ بمادتك</b><small id="qaRecentSub">اختَر المادة وابدأ بأحدث امتحاناتها</small></div>
         </button>
-        <button type="button" class="quick-card" id="qaFavs">
+        <button type="button" class="quick-card qc-fav" id="qaFavs">
           <span class="stat-symbol">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </span>
-          <div><b>المحفوظات للمذاكرة</b><small id="qaFavSub">احفظ الامتحانات المهمة هنا</small></div>
+          <div><b>امتحاناتك المحفوظة</b><small id="qaFavSub">الامتحانات اللي عايز ترجع لها بسرعة</small></div>
         </button>
-        <button type="button" class="quick-card" id="qaDone">
+        <button type="button" class="quick-card qc-done" id="qaDone">
           <span class="stat-symbol">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           </span>
-          <div><b>ما تمت مراجعته</b><small id="qaDoneSub">علّم على الامتحانات اللي خلصتها</small></div>
+          <div><b>راجع اللي خلّصته</b><small id="qaDoneSub">ارجع لحلولك قبل الامتحان</small></div>
         </button>
+      </section>
+
+      <!-- Student Contribution Banner -->
+      <section class="contribute-banner" id="contributeBanner">
+        <div class="contribute-copy">
+          <span class="contribute-badge">مساهمة طلابية</span>
+          <h2>معاك امتحان مش موجود؟</h2>
+          <p>شاركه مع زمايلك. هنراجعه ونضيفه في مكانه عشان الدفعة كلها تستفيد.</p>
+        </div>
+        <button class="contribute-button" data-contribute>ابعته لينا ←</button>
       </section>
 
       <!-- Subject Directory -->
@@ -184,18 +205,24 @@
             <input id="directorySearch" type="search" placeholder="ابحث عن اسم المادة… مثل هندسة برمجيات" aria-label="البحث عن قسم مادة">
             <kbd>/</kbd>
           </label>
-          <div class="dir-filter-pills" role="group" aria-label="تصفية المواد">
-            <button type="button" class="dir-pill active" data-dir-filter="all">الكل</button>
-            <button type="button" class="dir-pill" data-dir-filter="started">بدأت مراجعتها</button>
-          </div>
           <select id="directorySort" class="directory-sort" aria-label="ترتيب المواد">
             <option value="alpha">الترتيب: أبجدي</option>
             <option value="recent">الأحدث امتحانات أولًا</option>
           </select>
         </div>
 
+        <div class="dir-filter-pills" role="group" aria-label="تصفية المواد حسب التخصص">
+          <button type="button" class="dir-pill active" data-dir-filter="all">الكل</button>
+          <button type="button" class="dir-pill" data-dir-filter="cs">حاسب وبرمجة</button>
+          <button type="button" class="dir-pill" data-dir-filter="stats">إحصاء واحتمالات</button>
+          <button type="button" class="dir-pill" data-dir-filter="math">رياضيات</button>
+          <button type="button" class="dir-pill" data-dir-filter="physics">ميكانيكا وعلوم</button>
+          <button type="button" class="dir-pill" data-dir-filter="general">مواد عامة</button>
+          <button type="button" class="dir-pill pill-started" data-dir-filter="started">✓ بدأت مراجعتها</button>
+        </div>
+
         <div id="subjectCards" class="subject-cards"></div>
-        <p id="noSubjects" class="empty" hidden>لم نجد مادة تطابق بحثك.</p>
+        <p id="noSubjects" class="empty" hidden>لم نجد مادة تطابق بحثك أو التصفية الحالية.</p>
       </section>
 
       <!-- Subject / Library View -->
@@ -262,6 +289,15 @@
           </div>
         </div>
 
+        <div class="kind-chips" role="group" aria-label="اختصار نوع الامتحان">
+          <button type="button" class="kind-chip active" data-kind-chip="">الكل</button>
+          <button type="button" class="kind-chip" data-kind-chip="فاينل">فاينل</button>
+          <button type="button" class="kind-chip" data-kind-chip="ميد ترم">ميد ترم</button>
+          <button type="button" class="kind-chip" data-kind-chip="عملي">عملي</button>
+          <button type="button" class="kind-chip" data-kind-chip="شفوي">شفوي</button>
+          <button type="button" class="kind-chip" data-kind-chip="مستند">مستندات وحلول</button>
+        </div>
+
         <div id="activeFilter" class="active-filter" hidden></div>
         <div id="fileGrid" class="file-grid"></div>
 
@@ -281,10 +317,12 @@
 
       <footer class="page-footer">
         <span>ورقة <i>—</i> رتّب معرفتك، وابدأ.</span>
-        <small>أرشيف الامتحانات السابقة</small>
+        <small>مقدّم من دفعة 54 إحصاء وحاسب</small>
       </footer>
     </main>
   </div>
+
+  <button id="backToTop" class="back-to-top" aria-label="العودة للأعلى" title="العودة للأعلى">↑</button>
 
   <!-- File Preview Dialog -->
   <dialog id="viewer">
@@ -296,17 +334,29 @@
       <div class="viewer-header-actions">
         <button id="viewerDoneBtn" class="viewer-pill-btn" title="تحديد كمُراجَع (D)">✓ مراجعة</button>
         <button id="viewerFavBtn" class="viewer-pill-btn" title="حفظ في المفضلة (F)">♡ حفظ</button>
+        <div class="ai-study-wrap">
+          <button id="viewerAiBtn" class="viewer-pill-btn ai-btn" title="جهّز برومبت مذاكرة للورقة">✦ ذاكر بالـAI</button>
+          <div id="aiStudyMenu" class="ai-study-menu" hidden>
+            <div class="ai-menu-head">اشرح وحل الامتحان بالذكاء الاصطناعي</div>
+            <button type="button" data-ai-action="download-copy">↧ نزّل الورقة وانسخ البرومبت</button>
+            <button type="button" data-ai-action="copy">⎘ انسخ برومبت المذاكرة فقط</button>
+            <div class="ai-menu-sep"></div>
+            <button type="button" data-ai-action="gemini">افتح Gemini ↗</button>
+            <button type="button" data-ai-action="chatgpt">افتح ChatGPT ↗</button>
+            <button type="button" data-ai-action="claude">افتح Claude ↗</button>
+          </div>
+        </div>
         <button id="viewerExpandBtn" class="icon-button" title="ملء الشاشة" aria-label="ملء الشاشة">⛶</button>
         <button id="closeViewer" class="icon-button" aria-label="إغلاق المعاينة">×</button>
       </div>
     </div>
     <div class="viewer-tools">
-      <div>
+      <div class="viewer-nav-group">
         <button id="previousFile" title="الملف السابق (→)">→ السابق</button>
         <button id="nextFile" title="الملف التالي (←)">التالي ←</button>
         <span id="viewerMeta"></span>
       </div>
-      <div>
+      <div class="viewer-zoom-group">
         <button id="zoomOut" title="تصغير الصورة (−)">−</button>
         <button id="zoomReset" title="ملاءمة الشاشة (0)">ملاءمة</button>
         <button id="zoomIn" title="تكبير الصورة (+)">+</button>
@@ -316,7 +366,7 @@
     </div>
     <div id="preview"></div>
     <details class="file-details">
-      <summary>الوصف الأصلي وبيانات المصدر</summary>
+      <summary>عن الامتحان</summary>
       <div id="detailsContent"></div>
     </details>
   </dialog>
@@ -327,6 +377,11 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input id="cmdInput" type="search" placeholder="ابحث عن مادة أو امتحان أو سنة في كل المكتبة…" autocomplete="off">
       <button id="closeCmd" class="icon-button" aria-label="إغلاق البحث">×</button>
+    </div>
+    <div class="cmd-scopes" role="group" aria-label="نطاق البحث">
+      <button type="button" class="cmd-scope-btn active" data-cmd-scope="all">الكل</button>
+      <button type="button" class="cmd-scope-btn" data-cmd-scope="topics">المواد فقط</button>
+      <button type="button" class="cmd-scope-btn" data-cmd-scope="files">الامتحانات فقط</button>
     </div>
     <div id="cmdResults" class="cmd-results"></div>
     <div class="cmd-foot">
@@ -342,22 +397,65 @@
     <div class="eyebrow">تحديث المكتبة</div>
     <h2>كل جديد، في مكانه.</h2>
     <p id="infoText"></p>
-    <p class="setup-note">لربط تليجرام لأول مرة: شغّل <code>SETUP_TELEGRAM.cmd</code> من فولدر المشروع. أو شغّل <code>IMPORT_EXPORT.cmd</code> لاختيار تصدير جديد.</p>
   </dialog>
 
+  <!-- Progress Backup Dialog -->
   <dialog id="progressDialog" aria-labelledby="progressTitle" class="progress-dialog">
     <div class="progress-heading"><span class="eyebrow">مساحتك، معاك في أي مكان</span><button id="closeProgress" class="icon-button" aria-label="إغلاق إعدادات التقدم">×</button></div>
-    <h2 id="progressTitle">احتفظ بإنجازك.</h2><p>نزّل نسخة من محفوظاتك والملفات اللي راجعتها. تقدر ترجعها هنا أو تنقلها لمتصفح وجهاز تاني.</p>
+    <h2 id="progressTitle">احتفظ بإنجازك.</h2>
+    <p>نزّل نسخة من محفوظاتك والملفات اللي راجعتها. تقدر ترجعها هنا أو تنقلها لمتصفح وجهاز تاني.</p>
     <button id="exportProgress" class="progress-action primary"><span>↧ تنزيل نسخة احتياطية</span><small>تقدم المذاكرة والمحفوظات فقط</small></button>
     <button id="importProgress" class="progress-action"><span>↥ استرجاع ودمج نسخة</span><small>يضيف تقدم النسخة إلى تقدمك الحالي</small></button>
     <input id="progressFile" type="file" accept="application/json,.json" hidden>
-    <p id="progressStatus" role="status" class="progress-status"></p><small class="progress-note">الملف لا يحتوي على حساب تليجرام أو مستندات المكتبة.</small>
+    <p id="progressStatus" role="status" class="progress-status"></p>
+    <small class="progress-note">النسخة تحفظ اختياراتك وتقدّمك فقط، ولا تتضمن ملفات الامتحانات.</small>
   </dialog>
+
+  <!-- Student Contributions Dialog -->
+  <dialog id="submissionDialog" class="submission-dialog" aria-labelledby="submissionTitle">
+    <div class="submission-head"><span class="eyebrow">ورقة منك، تساعد زمايلك</span><button id="closeSubmission" class="icon-button" aria-label="إغلاق إرسال الامتحان">×</button></div>
+    <div id="submissionFormWrap">
+      <h2 id="submissionTitle">معاك امتحان جديد؟</h2>
+      <p class="submission-intro">ابعت الـPDF أو صور واضحة لكل الصفحات. الامتحان هيتراجع قبل ما يظهر على الموقع.</p>
+      <form id="submissionForm">
+        <fieldset id="submissionFields">
+          <label class="field">المادة<select id="submissionSubject" required><option value="">اختَر المادة</option></select></label>
+          <div class="submission-row">
+            <div><label class="field">سنة الامتحان<input id="submissionYear" type="number" min="1980" step="1" inputmode="numeric" placeholder="مثال: 2026" required></label><label class="submission-check"><input id="submissionUnknown" type="checkbox">مش عارف السنة</label></div>
+            <label class="field">نوع الامتحان<select id="submissionKind" required><option value="">اختَر النوع</option><option>فاينل</option><option>ميد ترم</option><option>عملي</option><option>شفوي</option><option>غير محدد</option></select></label>
+          </div>
+          <label class="field" id="submissionDropZone">ملفات الامتحان
+            <span class="drop-hint">اسحب الملفات هنا أو اضغط للاختيار</span>
+            <input id="submissionFiles" type="file" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp" multiple required>
+            <small>حتى 5 ملفات · 3 MB للملف · PDF أو JPG أو PNG أو WebP</small>
+          </label>
+          <ul id="submissionFilesList" class="submission-files"></ul>
+          <label class="field">اسمك <small>اختياري، لفريق المراجعة فقط</small><input id="submissionName" type="text" maxlength="80" autocomplete="name"></label>
+          <label class="field">ملاحظة لفريق المراجعة <small>اختياري، مثل دور أول أو نموذج تاني</small><textarea id="submissionNotes" maxlength="1000" placeholder="أي تفاصيل تساعدنا ننظم الامتحان…"></textarea></label>
+          <label class="submission-trap" aria-hidden="true">Website<input id="submissionWebsite" type="text" tabindex="-1" autocomplete="off"></label>
+          <label class="submission-check"><input id="submissionConsent" type="checkbox" required>المرفقات امتحانات مسموح بمشاركتها، وخالية من بيانات شخصية للطلبة.</label>
+        </fieldset>
+        <div id="submissionChallenge" class="submission-challenge"></div>
+        <progress id="submissionProgress" value="0" max="100" hidden></progress>
+        <button type="submit" id="submissionSend" class="contribute-button" disabled>إرسال للمراجعة ←</button>
+      </form>
+      <div id="submissionSuccess" class="submission-success" hidden><span class="success-mark">✓</span><h3>تسلم! امتحانك وصل.</h3><p>هنراجعه ونضيفه لقسم المادة بعد الاعتماد.<br>احتفظ برقم المساهمة:</p><code id="submissionReference"></code><button id="submissionDone" class="contribute-button">رجوع للمذاكرة</button></div>
+      <p id="submissionStatus" class="submission-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <div id="toast" role="status"></div>
-<script src="data/catalog.js"></script>
+
+  <script src="data/catalog.js"></script>
+  <script src="modules/utils.js" defer></script>
   <script src="modules/catalog.js" defer></script>
   <script src="modules/progress.js" defer></script>
+  <script src="modules/store.js" defer></script>
+  <script src="modules/theme.js" defer></script>
   <script src="modules/thumbnails.js" defer></script>
+  <script src="modules/search.js" defer></script>
+  <script src="modules/viewer.js" defer></script>
+  <script src="modules/submissions.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
